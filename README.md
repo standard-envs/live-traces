@@ -68,10 +68,10 @@ Resuming a session reopens its run.
 
 ## Hook environment
 
-Hooks run bare `se` from `PATH` with `PYTHONPATH=`, `PYTHONHOME=`, and
-`PYTHONPYCACHEPREFIX=` cleared so a project cannot load its own Python settings
-into the hook. `PYTHONUSERBASE` is left unchanged because clearing it can break
-`pip install --user`.
+The hooks run bare `se` from `PATH` with `PYTHONPATH=`, `PYTHONHOME=`, and
+`PYTHONPYCACHEPREFIX=` cleared. `PYTHONUSERBASE` is kept because clearing it
+can break `pip install --user`, so a project that can set it can still affect
+`se`.
 
 ## Turn it off
 
