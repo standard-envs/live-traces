@@ -1,6 +1,6 @@
 {
   "name": "live-traces",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Streams Claude Code sessions to a connected Standard Environments workflow through hooks that call `se workflow hook`.",
   "author": {
     "name": "Standard Environments"

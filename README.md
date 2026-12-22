@@ -66,6 +66,13 @@ every secret or personal detail; only connect workflows you may share.
 
 Resuming a session reopens its run.
 
+## Hook environment
+
+The hooks run bare `se` from `PATH` with `PYTHONPATH=`, `PYTHONHOME=`, and
+`PYTHONPYCACHEPREFIX=` cleared. `PYTHONUSERBASE` is kept because clearing it
+can break `pip install --user`, so a project that can set it can still affect
+`se`.
+
 ## Turn it off
 
 Run `se workflow off` to stop sending from this project for your user only
