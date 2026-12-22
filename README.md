@@ -12,7 +12,7 @@ In your terminal:
 
 ```bash
 uv tool install standardenvs
-se auth --url <site>/api/ge
+se auth --url https://dev.standardenvs.com/api/ge
 ```
 
 In Claude Code:
@@ -32,6 +32,8 @@ se workflow connect <workflow id>
 never paste a key into chat. The project file (`.se/workflow.json`) holds only
 the workflow id and is safe to commit. Your key stays in your `se` config
 folder, and the server URL comes only from your `se auth` login.
+
+On a machine with no terminal prompt, `se workflow connect <workflow id> --key-stdin` reads the key from standard input.
 
 ## What is sent
 
@@ -57,6 +59,12 @@ every secret or personal detail; only connect workflows you may share.
   that run name joins one run across seats, CLIs, and restarts. Each session
   ends when it closes; the run ends at `se workflow done`. Use a new name per
   run.
+- **`SE_WORKFLOW_LANE` (optional):** the lane folder the run goes in; `default`
+  when not set. An empty value counts as not set.
+- **`SE_WORKFLOW_ID` (optional):** the workflow id to use instead of
+  `.se/workflow.json`. An empty value counts as not set.
+
+Resuming a session reopens its run.
 
 ## Turn it off
 
