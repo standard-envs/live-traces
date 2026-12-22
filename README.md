@@ -8,10 +8,10 @@ not installed or fails, hooks do nothing and exit `0`.
 
 ## Install
 
-In your terminal:
+In your terminal (`se workflow` needs standardenvs 0.2.0 or later):
 
 ```bash
-uv tool install standardenvs
+uv tool install standardenvs==0.2.0
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
