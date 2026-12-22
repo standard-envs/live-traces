@@ -100,9 +100,9 @@ can break `pip install --user`, so a project that can set it can still affect
 Run `se workflow off` to stop sending from this project for your user only
 (`.se/workflow.json` stays; `se workflow connect` turns it back on). Once
 tracing is off at any point of a Claude Code or Codex turn, nothing more of
-that turn is sent, sub-agents included. Sending resumes with your next prompt.
-In Claude Code, run `/plugin disable live-traces` or `/plugin uninstall
-live-traces`.
+that turn is sent, sub-agents included. After you turn it back on, sending
+resumes with your next prompt. In Claude Code, run `/plugin disable
+live-traces` or `/plugin uninstall live-traces`.
 
 ## If nothing shows up
 
