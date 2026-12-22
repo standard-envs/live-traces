@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -39,7 +39,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -50,7 +50,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -61,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -72,7 +72,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
@@ -83,7 +83,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
             "timeout": 5
           }
         ]
