@@ -1,0 +1,18 @@
+{
+  "name": "live-traces",
+  "version": "0.1.0",
+  "description": "Streams Claude Code sessions to a connected Standard Environments workflow through hooks that call `se workflow hook`.",
+  "author": {
+    "name": "Standard Environments"
+  },
+  "homepage": "https://standardenvs.com/docs/cli",
+  "repository": "https://github.com/standard-envs/live-traces",
+  "license": "Apache-2.0",
+  "keywords": [
+    "standard-environments",
+    "tracing",
+    "live-traces",
+    "observability",
+    "workflows"
+  ]
+}

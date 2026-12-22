@@ -1,0 +1,30 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "live-traces",
+  "description": "Standard Environments plugin that streams coding agent sessions live to your workflows.",
+  "owner": {
+    "name": "Standard Environments"
+  },
+  "plugins": [
+    {
+      "name": "live-traces",
+      "description": "Streams Claude Code sessions to a connected Standard Environments workflow through hooks that call `se workflow hook`.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Standard Environments"
+      },
+      "source": "./plugins/live-traces",
+      "category": "development",
+      "homepage": "https://standardenvs.com/docs/cli",
+      "repository": "https://github.com/standard-envs/live-traces",
+      "license": "Apache-2.0",
+      "keywords": [
+        "standard-environments",
+        "tracing",
+        "live-traces",
+        "observability",
+        "workflows"
+      ]
+    }
+  ]
+}
