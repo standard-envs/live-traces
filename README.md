@@ -40,8 +40,8 @@ On a machine with no terminal prompt, `se workflow connect <workflow id> --key-s
 The session's messages, tool calls, and tool results (including subagents),
 along with the model, CLI version, token totals, estimated cost when known, and
 the run and seat names. `se` sends updates in the background on session start
-or resume, prompt submit, tool finish or failure, turn end, subagent finish,
-and session end.
+or resume, prompt submit, tool finish or failure, the end of a reply's tool
+calls, turn end, subagent finish, and session end.
 
 ## What is masked
 
