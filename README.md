@@ -8,6 +8,11 @@ not installed or fails, hooks do nothing and exit `0`.
 
 ## Install
 
+Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
+
+Create a key under **Settings → API keys** in Standard Environments. It starts
+with `ge-sk-`.
+
 In your terminal (`se workflow` needs standardenvs 0.2.0 or later):
 
 ```bash
@@ -15,12 +20,20 @@ uv tool install standardenvs==0.2.0
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
+Enter that key when `se auth` asks for it.
+
 In Claude Code:
 
 ```text
 /plugin marketplace add standard-envs/live-traces
 /plugin install live-traces
 ```
+
+In Standard Environments, open **Evaluations → Workflows** and select **Create workflow**.
+Enter a **Workflow name** and select **Create**. The setup panel shows the
+**Workflow id** with **Copy id** and creates a key for the workflow. Copy the key
+now; it is not shown again. You can create another key under **Workflow keys**
+with **Create key**, or reopen the panel with **Setup** on the workflow.
 
 In your terminal, inside your project:
 
@@ -34,6 +47,15 @@ the workflow id and is safe to commit. Your key stays in your `se` config
 folder, and the server URL comes only from your `se auth` login.
 
 On a machine with no terminal prompt, `se workflow connect <workflow id> --key-stdin` reads the key from standard input.
+
+Codex and Antigravity do not use this plugin. In your terminal, inside your
+project, run `se workflow connect <workflow id> --cli codex` or
+`se workflow connect <workflow id> --cli antigravity`. Codex asks you to approve
+the hooks. See the in-app CLI guide for the rest.
+
+A named run (`SE_WORKFLOW_RUN`) joins sessions only in one lane
+(`SE_WORKFLOW_LANE`). Codex reads the run variables only when started with
+`codex --no-daemon`.
 
 ## What is sent
 
@@ -76,8 +98,11 @@ can break `pip install --user`, so a project that can set it can still affect
 ## Turn it off
 
 Run `se workflow off` to stop sending from this project for your user only
-(`.se/workflow.json` stays; `se workflow connect` turns it back on). In Claude
-Code, run `/plugin disable live-traces` or `/plugin uninstall live-traces`.
+(`.se/workflow.json` stays; `se workflow connect` turns it back on). Once
+tracing is off at any point of a Claude Code or Codex turn, nothing more of
+that turn is sent, sub-agents included. After you turn it back on, sending
+resumes with your next prompt. In Claude Code, run `/plugin disable
+live-traces` or `/plugin uninstall live-traces`.
 
 ## If nothing shows up
 
