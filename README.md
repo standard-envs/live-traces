@@ -16,7 +16,7 @@ with `ge-sk-`.
 In your terminal (`se workflow` needs standardenvs 0.2.0 or later):
 
 ```bash
-uv tool install standardenvs==0.2.0
+uv tool install standardenvs==0.2.1
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
