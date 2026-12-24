@@ -13,10 +13,10 @@ Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 Create a key under **Settings → API keys** in Standard Environments. It starts
 with `ge-sk-`.
 
-In your terminal (`se workflow` needs standardenvs 0.2.0 or later):
+In your terminal (`se workflow` needs standardenvs 0.2.3 or later):
 
 ```bash
-uv tool install standardenvs==0.2.2
+uv tool install standardenvs==0.2.3
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
@@ -75,9 +75,8 @@ every secret or personal detail; only connect workflows you may share.
 
 ## Where a run starts and stops
 
-The `done` rules below need standardenvs 0.2.2: with 0.2.0 or 0.2.1 sessions
-are still traced, but the agent is not told to run `done` and your next prompt
-does not start a new run.
+With standardenvs 0.2.0 or 0.2.1, sessions are still traced, but the agent is
+not told to run `done` and your next prompt does not start a new run.
 
 - **Default (no env vars set):** a run is one piece of work.
   `se workflow done --cli claude-code` ends it; what the agent still writes in
@@ -91,8 +90,9 @@ does not start a new run.
   `SessionStart` hook does not tell those sessions to run `done`. Each session
   ends when it closes; the run ends at `se workflow done --cli claude-code`.
   Use a new name per run.
-- **`SE_WORKFLOW_LANE` (optional):** the lane folder the run goes in; `default`
-  when not set. An empty value counts as not set.
+- **`SE_WORKFLOW_LANE` (optional):** the lane the run goes in, ahead of one saved
+  with `se workflow connect --lane`; `default` when neither is set. An empty value
+  counts as not set.
 - **`SE_WORKFLOW_ID` (optional):** the workflow id to use instead of
   `.se/workflow.json`. An empty value counts as not set.
 
@@ -105,9 +105,9 @@ The hooks run bare `se` from `PATH` with `PYTHONPATH=`, `PYTHONHOME=`, and
 `PYTHONPYCACHEPREFIX=` cleared. `PYTHONUSERBASE` is kept because clearing it
 can break `pip install --user`, so a project that can set it can still affect
 `se`. `SessionStart`, `UserPromptSubmit` and `Stop` pass `se`'s stdout to Claude
-Code; with standardenvs 0.2.2 only `SessionStart` prints anything, the run-end
-instruction JSON. Every other event discards stdout, and every event discards
-stderr.
+Code. `SessionStart` prints the run-end instruction, and the other two print a
+notice when the server refuses the key. Every other event discards stdout, and
+every event discards stderr.
 
 ## Turn it off
 
@@ -120,6 +120,11 @@ live-traces` or `/plugin uninstall live-traces`.
 
 ## If nothing shows up
 
+If the server refuses the key, or the workflow was deleted, Claude Code says so
+once in the chat, at your next prompt or turn end. The notice goes to you, not
+to the model.
+
 Run `se workflow status` to see the connected workflow, the last batch sent and
-when, and the last error. `se` must be on the `PATH` Claude Code uses for
-hooks; if it is missing, hooks skip tracing silently and exit `0`.
+when, and the last error. `se workflow status --check` also asks the server about
+the key and workflow. `se` must be on the `PATH` Claude Code uses for hooks; if
+it is missing, hooks skip tracing silently and exit `0`.
