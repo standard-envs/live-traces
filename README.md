@@ -16,7 +16,7 @@ with `ge-sk-`.
 In your terminal (`se workflow` needs standardenvs 0.2.0 or later):
 
 ```bash
-uv tool install standardenvs==0.2.1
+uv tool install standardenvs==0.2.2
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
@@ -75,18 +75,22 @@ every secret or personal detail; only connect workflows you may share.
 
 ## Where a run starts and stops
 
-- **Default (no env vars set):** a run is one piece of work. `se workflow done`
-  ends it; what the agent still writes in that turn is added to it, and your
-  next prompt starts a new run. When sending is on for a connected lead session
-  outside a named run, the `SessionStart` hook quietly instructs the agent to
-  run `se workflow done` when the work is finished or you say to stop (not
-  before and not after every answer). You will not see that instruction in the
-  terminal. If nobody runs `done`, ending the lead session closes its run.
+The `done` rules below need standardenvs 0.2.2: with 0.2.0 or 0.2.1 sessions
+are still traced, but the agent is not told to run `done` and your next prompt
+does not start a new run.
+
+- **Default (no env vars set):** a run is one piece of work.
+  `se workflow done --cli claude-code` ends it; what the agent still writes in
+  that turn is added to it, and your next prompt starts a new run. When sending
+  is on for a connected lead session outside a named run, the `SessionStart`
+  hook instructs the agent to run `se workflow done --cli claude-code` when the
+  work is finished or you say to stop (not before and not after every answer).
+  If nobody runs `done`, ending the lead session closes its run.
 - **`SE_WORKFLOW_RUN` set (optional `SE_WORKFLOW_SEAT`):** every session using
   that run name joins one run across seats, CLIs, and restarts. The
   `SessionStart` hook does not tell those sessions to run `done`. Each session
-  ends when it closes; the run ends at `se workflow done`. Use a new name per
-  run.
+  ends when it closes; the run ends at `se workflow done --cli claude-code`.
+  Use a new name per run.
 - **`SE_WORKFLOW_LANE` (optional):** the lane folder the run goes in; `default`
   when not set. An empty value counts as not set.
 - **`SE_WORKFLOW_ID` (optional):** the workflow id to use instead of

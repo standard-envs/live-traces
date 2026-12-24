@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook claude-code --session-start 2>/dev/null || true",
+            "command": "command -v se >/dev/null 2>&1 && { PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook claude-code --session-start 2>/dev/null || PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1; } || true",
             "timeout": 5
           }
         ]
