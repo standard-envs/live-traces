@@ -1,12 +1,12 @@
 {
-  "description": "Stream Claude Code session events to a connected Standard Environments workflow via `se workflow hook`. All logic lives in `se`; missing or failing `se` exits 0 with nothing on stderr.",
+  "description": "Stream Claude Code session events to a connected Standard Environments workflow via `se workflow hook`. All logic lives in `se`; missing or failing `se` exits 0 with nothing on stderr. SessionStart runs the plain hook if `--session-start` fails, as an older `se` does; after stdin was read, that second call sends nothing.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && { PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook claude-code --session-start 2>/dev/null || PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1; } || true",
             "timeout": 5
           }
         ]
@@ -17,7 +17,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook 2>/dev/null || true",
             "timeout": 5
           }
         ]
@@ -61,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook >/dev/null 2>&1 || true",
+            "command": "command -v se >/dev/null 2>&1 && PYTHONPATH= PYTHONHOME= PYTHONPYCACHEPREFIX= se workflow hook 2>/dev/null || true",
             "timeout": 5
           }
         ]
