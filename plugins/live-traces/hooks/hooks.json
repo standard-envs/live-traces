@@ -1,5 +1,5 @@
 {
-  "description": "Stream Claude Code session events to a connected Standard Environments workflow via `se workflow hook`. All logic lives in `se`; missing or failing `se` exits 0 with nothing on stderr.",
+  "description": "Stream Claude Code session events to a connected Standard Environments workflow via `se workflow hook`. All logic lives in `se`; missing or failing `se` exits 0 with nothing on stderr. SessionStart runs the plain hook if `--session-start` fails, as an older `se` does; after stdin was read, that second call sends nothing.",
   "hooks": {
     "SessionStart": [
       {
