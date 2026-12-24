@@ -13,7 +13,7 @@ Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 Create a key under **Settings → API keys** in Standard Environments. It starts
 with `ge-sk-`.
 
-In your terminal (`se workflow` needs standardenvs 0.2.3 or later):
+In your terminal (this README needs standardenvs 0.2.3 or later):
 
 ```bash
 uv tool install standardenvs==0.2.3
