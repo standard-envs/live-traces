@@ -104,8 +104,10 @@ leaves it closed until your next prompt.
 The hooks run bare `se` from `PATH` with `PYTHONPATH=`, `PYTHONHOME=`, and
 `PYTHONPYCACHEPREFIX=` cleared. `PYTHONUSERBASE` is kept because clearing it
 can break `pip install --user`, so a project that can set it can still affect
-`se`. Only `SessionStart` lets stdout through so Claude Code receives the
-run-end instruction JSON; all other events discard stdout and stderr.
+`se`. `SessionStart`, `UserPromptSubmit` and `Stop` pass `se`'s stdout to Claude
+Code; with standardenvs 0.2.2 only `SessionStart` prints anything, the run-end
+instruction JSON. Every other event discards stdout, and every event discards
+stderr.
 
 ## Turn it off
 
