@@ -13,10 +13,10 @@ Use Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).
 Create a key under **Settings → API keys** in Standard Environments. It starts
 with `ge-sk-`.
 
-In your terminal (this README needs standardenvs 0.2.3 or later):
+In your terminal (this README needs standardenvs 0.2.4 or later):
 
 ```bash
-uv tool install standardenvs==0.2.3
+uv tool install standardenvs
 se auth --url https://dev.standardenvs.com/api/ge
 ```
 
@@ -38,7 +38,15 @@ with **Create key**, or reopen the panel with **Setup** on the workflow.
 In your terminal, inside your project:
 
 ```bash
-se workflow connect <workflow id>
+se workflow connect "<workflow name>"
+```
+
+It takes the workflow's name as the Workflows page shows it, or its id. To trace
+every project on this computer instead of one, and to show its runs under a name
+of their own in the workflow:
+
+```bash
+se workflow connect "<workflow name>" --lane <name> --all-projects --cli claude-code
 ```
 
 `se workflow connect` asks for your workflow-mapped API key in the terminal;
@@ -46,12 +54,16 @@ never paste a key into chat. The project file (`.se/workflow.json`) holds only
 the workflow id and is safe to commit. Your key stays in your `se` config
 folder, and the server URL comes only from your `se auth` login.
 
-On a machine with no terminal prompt, `se workflow connect <workflow id> --key-stdin` reads the key from standard input.
+On a machine with no terminal prompt, `se workflow connect "<workflow name>" --key-stdin` reads the key from standard input.
 
-Codex and Antigravity do not use this plugin. In your terminal, inside your
-project, run `se workflow connect <workflow id> --cli codex` or
-`se workflow connect <workflow id> --cli antigravity`. Codex asks you to approve
-the hooks. See the in-app CLI guide for the rest.
+Codex, Antigravity, Pi and Grok do not use this plugin. In your terminal, inside
+your project, add `--cli codex`, `--cli antigravity`, `--cli pi` or `--cli grok` to
+`se workflow connect`, once for each one you use. Codex asks you to approve the
+hooks, Antigravity and Grok ask you to trust the project, and Pi loads them when it
+next starts. See the in-app CLI guide for the rest.
+
+Check the setup with `se workflow status --check`: it prints `Server check: ok` and
+a Hooks line for each CLI.
 
 A named run (`SE_WORKFLOW_RUN`) joins sessions only in one lane
 (`SE_WORKFLOW_LANE`). Codex reads the run variables only when started with
